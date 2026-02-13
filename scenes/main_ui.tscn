@@ -1,0 +1,199 @@
+[gd_scene load_steps=13 format=3 uid="uid://dystxtb1d7m1d"]
+
+[ext_resource type="Theme" uid="uid://v51tsclw26kr" path="res://assets/main.tres" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://cymeara1tqgx5" path="res://scenes/main.gd" id="2_scoti"]
+[ext_resource type="PackedScene" uid="uid://cbnbgrq6j8k87" path="res://scenes/visuals/player_info.tscn" id="3_46p8p"]
+[ext_resource type="PackedScene" uid="uid://bhgmp83s83nul" path="res://scenes/visuals/player_viewport.tscn" id="3_i1gbh"]
+[ext_resource type="PackedScene" uid="uid://bs1ucwfufxuty" path="res://scenes/player_ui.tscn" id="4_j6a7c"]
+[ext_resource type="PackedScene" uid="uid://byg8rwuu2w2v4" path="res://scenes/visuals/player.tscn" id="4_scoti"]
+[ext_resource type="Script" uid="uid://cf1rvcn010t0j" path="res://scripts/win_message.gd" id="6_46p8p"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_j6a7c"]
+color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 12
+vertical = true
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_scoti"]
+color = Color(0.18039216, 0.18039216, 0.18039216, 1)
+grow_begin = 0.0
+grow_end = 0.0
+thickness = 12
+vertical = true
+
+[sub_resource type="GDScript" id="GDScript_scoti"]
+script/source = "extends SubViewportContainer
+
+func _ready() -> void:
+	scale.x *= -1
+	position.x = size.x
+"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_scoti"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i1gbh"]
+
+[node name="Main" type="Control" node_paths=PackedStringArray("player_1", "player_2")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_0wfyh")
+script = ExtResource("2_scoti")
+player_1 = NodePath("VBoxContainer/VisualsContainer/CenterContainer/SubViewportContainer/PlayerViewport/root/Player1")
+player_2 = NodePath("VBoxContainer/VisualsContainer/CenterContainer2/SubViewportContainer2/PlayerViewport/root/Player2")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="TopContainer" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/TopContainer"]
+layout_mode = 2
+
+[node name="PlayerInfo" parent="VBoxContainer/TopContainer/HBoxContainer" node_paths=PackedStringArray("player") instance=ExtResource("3_46p8p")]
+layout_mode = 2
+player = NodePath("../../../VisualsContainer/CenterContainer/SubViewportContainer/PlayerViewport/root/Player1")
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/TopContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="PlayerInfo2" parent="VBoxContainer/TopContainer/HBoxContainer" node_paths=PackedStringArray("player") instance=ExtResource("3_46p8p")]
+layout_mode = 2
+player = NodePath("../../../VisualsContainer/CenterContainer2/SubViewportContainer2/PlayerViewport/root/Player2")
+
+[node name="VisualsContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/VisualsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+theme_override_styles/separator = SubResource("StyleBoxLine_j6a7c")
+
+[node name="CenterContainer" type="CenterContainer" parent="VBoxContainer/VisualsContainer"]
+layout_mode = 2
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="VBoxContainer/VisualsContainer/CenterContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayerViewport" parent="VBoxContainer/VisualsContainer/CenterContainer/SubViewportContainer" instance=ExtResource("3_i1gbh")]
+handle_input_locally = false
+size = Vector2i(556, 400)
+render_target_update_mode = 4
+
+[node name="root" type="Node2D" parent="VBoxContainer/VisualsContainer/CenterContainer/SubViewportContainer/PlayerViewport"]
+
+[node name="Player1" parent="VBoxContainer/VisualsContainer/CenterContainer/SubViewportContainer/PlayerViewport/root" instance=ExtResource("4_scoti")]
+
+[node name="Camera2D" type="Camera2D" parent="VBoxContainer/VisualsContainer/CenterContainer/SubViewportContainer/PlayerViewport/root"]
+zoom = Vector2(1.5, 1.5)
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/VisualsContainer/CenterContainer" node_paths=PackedStringArray("player")]
+layout_mode = 2
+script = ExtResource("6_46p8p")
+player = NodePath("../SubViewportContainer/PlayerViewport/root/Player1")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/VisualsContainer/CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_font_sizes/bold_font_size = 72
+bbcode_enabled = true
+text = "[rainbow freq=0.2][wave amp=50 freq=3][b]You WIN![/b][/wave][/rainbow]"
+fit_content = true
+autowrap_mode = 0
+
+[node name="VSeparator2" type="VSeparator" parent="VBoxContainer/VisualsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+theme_override_styles/separator = SubResource("StyleBoxLine_scoti")
+
+[node name="CenterContainer2" type="CenterContainer" parent="VBoxContainer/VisualsContainer"]
+layout_mode = 2
+
+[node name="SubViewportContainer2" type="SubViewportContainer" parent="VBoxContainer/VisualsContainer/CenterContainer2"]
+layout_mode = 2
+size_flags_horizontal = 3
+script = SubResource("GDScript_scoti")
+
+[node name="PlayerViewport" parent="VBoxContainer/VisualsContainer/CenterContainer2/SubViewportContainer2" instance=ExtResource("3_i1gbh")]
+handle_input_locally = false
+size = Vector2i(556, 400)
+render_target_update_mode = 4
+
+[node name="root" type="Node2D" parent="VBoxContainer/VisualsContainer/CenterContainer2/SubViewportContainer2/PlayerViewport"]
+
+[node name="Player2" parent="VBoxContainer/VisualsContainer/CenterContainer2/SubViewportContainer2/PlayerViewport/root" instance=ExtResource("4_scoti")]
+
+[node name="Camera2D" type="Camera2D" parent="VBoxContainer/VisualsContainer/CenterContainer2/SubViewportContainer2/PlayerViewport/root"]
+zoom = Vector2(-1.5, 1.5)
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/VisualsContainer/CenterContainer2" node_paths=PackedStringArray("player")]
+layout_mode = 2
+script = ExtResource("6_46p8p")
+player = NodePath("../SubViewportContainer2/PlayerViewport/root/Player2")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/VisualsContainer/CenterContainer2/PanelContainer"]
+layout_mode = 2
+theme_override_font_sizes/bold_font_size = 72
+bbcode_enabled = true
+text = "[rainbow freq=0.2][wave amp=50 freq=3][b]You WIN![/b][/wave][/rainbow]"
+fit_content = true
+autowrap_mode = 0
+
+[node name="VSeparator3" type="VSeparator" parent="VBoxContainer/VisualsContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+theme_override_styles/separator = SubResource("StyleBoxLine_j6a7c")
+
+[node name="BottomContainer" type="PanelContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 216)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/BottomContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/BottomContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="PanelContainer2" type="PanelContainer" parent="VBoxContainer/BottomContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_scoti")
+
+[node name="PlayerUI" parent="VBoxContainer/BottomContainer/MarginContainer/HBoxContainer/PanelContainer2" node_paths=PackedStringArray("player") instance=ExtResource("4_j6a7c")]
+layout_mode = 2
+player = NodePath("../../../../../VisualsContainer/CenterContainer/SubViewportContainer/PlayerViewport/root/Player1")
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/BottomContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_0wfyh")
+theme_type_variation = &"BoldVSeparator"
+
+[node name="PanelContainer" type="PanelContainer" parent="VBoxContainer/BottomContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_i1gbh")
+
+[node name="PlayerUI" parent="VBoxContainer/BottomContainer/MarginContainer/HBoxContainer/PanelContainer" node_paths=PackedStringArray("player") instance=ExtResource("4_j6a7c")]
+layout_direction = 3
+layout_mode = 2
+player = NodePath("../../../../../VisualsContainer/CenterContainer2/SubViewportContainer2/PlayerViewport/root/Player2")

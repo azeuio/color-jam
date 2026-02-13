@@ -1,0 +1,82 @@
+[gd_scene load_steps=6 format=3 uid="uid://bs1ucwfufxuty"]
+
+[ext_resource type="Script" uid="uid://b1qgl44uc8vhl" path="res://scripts/player_ui.gd" id="1_8isll"]
+[ext_resource type="PackedScene" uid="uid://bievt378uh2x7" path="res://scenes/colors/selected_color_button.tscn" id="2_7ctsh"]
+[ext_resource type="Theme" uid="uid://v51tsclw26kr" path="res://assets/main.tres" id="3_bkx2g"]
+[ext_resource type="PackedScene" uid="uid://nm7jygy58xg6" path="res://scenes/actions/action_container.tscn" id="4_n31oh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tefeu"]
+
+[node name="PlayerUI" type="HBoxContainer" node_paths=PackedStringArray("sidebar_container", "main_container", "color_choice", "action_ui", "action_container", "confirm_action_button")]
+custom_minimum_size = Vector2(536, 0)
+layout_direction = 2
+size_flags_horizontal = 3
+script = ExtResource("1_8isll")
+sidebar_container = NodePath("SidebarContainer")
+main_container = NodePath("MainContainer")
+color_choice = NodePath("MainContainer/ColorChoice")
+action_ui = NodePath("MainContainer/ActionUI")
+action_container = NodePath("MainContainer/ActionUI/ScrollContainer/ActionContainer")
+confirm_action_button = NodePath("MainContainer/ActionUI/PanelContainer/MarginContainer/ConfirmActionButton")
+
+[node name="SidebarContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="SelectedColorButton" parent="SidebarContainer" instance=ExtResource("2_7ctsh")]
+layout_mode = 2
+
+[node name="SelectedColorButton2" parent="SidebarContainer" instance=ExtResource("2_7ctsh")]
+layout_mode = 2
+for_self = false
+
+[node name="VSeparator" type="VSeparator" parent="."]
+layout_mode = 2
+theme = ExtResource("3_bkx2g")
+
+[node name="MainContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ActionUI" type="VBoxContainer" parent="MainContainer"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainContainer/ActionUI"]
+custom_minimum_size = Vector2(0, 75)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ActionContainer" parent="MainContainer/ActionUI/ScrollContainer" instance=ExtResource("4_n31oh")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MainContainer/ActionUI"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_tefeu")
+
+[node name="MarginContainer" type="MarginContainer" parent="MainContainer/ActionUI/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ConfirmActionButton" type="Button" parent="MainContainer/ActionUI/PanelContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_type_variation = &"ConfirmButton"
+text = "Confirm"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MainContainer/ActionUI/PanelContainer"]
+visible = false
+layout_mode = 2
+bbcode_enabled = true
+text = "Confirm"
+fit_content = true
+
+[node name="ColorChoice" type="GridContainer" parent="MainContainer"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 2
+
+[connection signal="pressed" from="MainContainer/ActionUI/PanelContainer/MarginContainer/ConfirmActionButton" to="." method="_on_confirm_action_button_pressed"]

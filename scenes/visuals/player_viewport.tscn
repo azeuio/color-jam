@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bhgmp83s83nul"]
+
+[ext_resource type="Script" uid="uid://clbhsoco8ha1c" path="res://scripts/visuals/player_viewport.gd" id="1_qqqbv"]
+
+[node name="PlayerViewport" type="SubViewport"]
+disable_3d = true
+transparent_bg = true
+size_2d_override_stretch = true
+script = ExtResource("1_qqqbv")

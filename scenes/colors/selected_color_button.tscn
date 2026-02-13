@@ -1,0 +1,53 @@
+[gd_scene load_steps=5 format=3 uid="uid://bievt378uh2x7"]
+
+[ext_resource type="Script" uid="uid://c84fy2c7u134o" path="res://scripts/colors/selected_color_container.gd" id="1_a6wog"]
+[ext_resource type="Texture2D" uid="uid://bbjp850i6autt" path="res://assets/small_ball.png" id="1_t6bcp"]
+[ext_resource type="Theme" uid="uid://v51tsclw26kr" path="res://assets/main.tres" id="3_fnvwq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_t6bcp"]
+
+[node name="ColorTraitButton" type="PanelContainer"]
+offset_right = 97.0
+offset_bottom = 95.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_t6bcp")
+script = ExtResource("1_a6wog")
+
+[node name="ColorContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorContainer"]
+layout_mode = 2
+
+[node name="Badge" type="TextureRect" parent="ColorContainer/HBoxContainer"]
+modulate = Color(0.45, 0.45, 0.45, 1)
+layout_mode = 2
+texture = ExtResource("1_t6bcp")
+stretch_mode = 2
+
+[node name="TitleLabel" type="RichTextLabel" parent="ColorContainer/HBoxContainer"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("3_fnvwq")
+theme_type_variation = &"SideLabel"
+bbcode_enabled = true
+text = "[b]Unset"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="DecscriptionLabel" type="RichTextLabel" parent="ColorContainer"]
+layout_mode = 2
+theme = ExtResource("3_fnvwq")
+theme_type_variation = &"SideDescription"
+bbcode_enabled = true
+text = "Click to choose a color"
+fit_content = true
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+theme = ExtResource("3_fnvwq")
+theme_type_variation = &"InvisibleButton"
+toggle_mode = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

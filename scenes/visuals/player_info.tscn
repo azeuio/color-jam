@@ -1,0 +1,66 @@
+[gd_scene load_steps=3 format=3 uid="uid://cbnbgrq6j8k87"]
+
+[ext_resource type="Script" uid="uid://b0wq1b0m3oseh" path="res://scripts/player_info.gd" id="1_yaqdg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yaqdg"]
+
+[node name="PlayerInfo" type="PanelContainer"]
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_yaqdg")
+script = ExtResource("1_yaqdg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="Name" type="RichTextLabel" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 2
+bbcode_enabled = true
+text = "Player 1"
+fit_content = true
+autowrap_mode = 0
+
+[node name="HPLabel" type="RichTextLabel" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+bbcode_enabled = true
+text = "50 HP"
+fit_content = true
+autowrap_mode = 0
+
+[node name="BonusHP" type="RichTextLabel" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 2
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0
+
+[node name="AttackLabel" type="RichTextLabel" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+bbcode_enabled = true
+text = "50 HP"
+fit_content = true
+autowrap_mode = 0
+
+[node name="BonusAttack" type="RichTextLabel" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 2
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0
+
+[node name="SpeedLabel" type="RichTextLabel" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+bbcode_enabled = true
+text = "50 HP"
+fit_content = true
+autowrap_mode = 0
+
+[node name="BonusSpeed" type="RichTextLabel" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 2
+bbcode_enabled = true
+fit_content = true
+autowrap_mode = 0

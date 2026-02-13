@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://d10deq6cxfllc"]
+
+[ext_resource type="Script" uid="uid://bj574lccd6ydg" path="res://scripts/color_choice_button.gd" id="1_nvcx0"]
+[ext_resource type="Texture2D" uid="uid://ss350inoluc4" path="res://assets/ball.png" id="1_xmhj0"]
+[ext_resource type="Theme" uid="uid://v51tsclw26kr" path="res://assets/main.tres" id="2_5c3h7"]
+[ext_resource type="Texture2D" uid="uid://x6xh1qws60qa" path="res://assets/ball_selected.png" id="4_m8nw4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xmhj0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_m8nw4"]
+
+[node name="ColorChoiceButton" type="PanelContainer"]
+offset_right = 155.0
+offset_bottom = 50.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_xmhj0")
+script = ExtResource("1_nvcx0")
+
+[node name="ColorChoiceButton" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="ColorChoiceButton"]
+layout_mode = 2
+
+[node name="Badge" type="TextureRect" parent="ColorChoiceButton/CenterContainer"]
+modulate = Color(0.54204935, 0.8970305, 0.6089061, 1)
+layout_mode = 2
+texture = ExtResource("1_xmhj0")
+
+[node name="Selected" type="TextureRect" parent="ColorChoiceButton/CenterContainer"]
+visible = false
+layout_mode = 2
+texture = ExtResource("4_m8nw4")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="ColorChoiceButton"]
+layout_mode = 2
+text = "Hello world"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+theme = ExtResource("2_5c3h7")
+theme_type_variation = &"InvisibleButton"
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_m8nw4")
+toggle_mode = true
+
+[connection signal="toggled" from="Button" to="." method="_on_button_toggled"]

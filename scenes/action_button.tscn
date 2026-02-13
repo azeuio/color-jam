@@ -1,0 +1,52 @@
+[gd_scene load_steps=6 format=3 uid="uid://dlvwtwxdhi0du"]
+
+[ext_resource type="Texture2D" uid="uid://djjv1atk3lu4y" path="res://assets/left_half.png" id="1_ffiw1"]
+[ext_resource type="Script" uid="uid://ckyhe0prqimt" path="res://scripts/action_button.gd" id="1_wn2sm"]
+[ext_resource type="Texture2D" uid="uid://b2n8wnfdclc60" path="res://assets/right_half.png" id="2_wn2sm"]
+[ext_resource type="Theme" uid="uid://v51tsclw26kr" path="res://assets/main.tres" id="3_smqkt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wn2sm"]
+
+[node name="ActionButton" type="PanelContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wn2sm")
+script = ExtResource("1_wn2sm")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer/CenterContainer"]
+modulate = Color(0.40832946, 0.40832946, 0.40832946, 1)
+layout_mode = 2
+texture = ExtResource("1_ffiw1")
+stretch_mode = 3
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer/CenterContainer"]
+modulate = Color(0.40784314, 0.40784314, 0.40784314, 1)
+layout_mode = 2
+texture = ExtResource("2_wn2sm")
+expand_mode = 3
+stretch_mode = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HBoxContainer"]
+layout_mode = 2
+text = "Attack"
+fit_content = true
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+theme = ExtResource("3_smqkt")
+theme_type_variation = &"InvisibleButton"
+toggle_mode = true
+
+[connection signal="toggled" from="Button" to="." method="_on_button_toggled"]

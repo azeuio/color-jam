@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://nm7jygy58xg6"]
+
+[ext_resource type="Script" uid="uid://b1gkepuhyhn7" path="res://scripts/action_container.gd" id="1_6aoll"]
+[ext_resource type="PackedScene" uid="uid://dlvwtwxdhi0du" path="res://scenes/action_button.tscn" id="2_snhev"]
+[ext_resource type="Script" uid="uid://b138tigqmsws5" path="res://scripts/actions/action_attack_button.gd" id="3_snhev"]
+
+[node name="ActionsContainer" type="GridContainer"]
+offset_right = 212.0
+offset_bottom = 104.0
+columns = 2
+script = ExtResource("1_6aoll")
+
+[node name="ActionButton" parent="." instance=ExtResource("2_snhev")]
+layout_mode = 2
+script = ExtResource("3_snhev")
+
+[node name="ActionButton2" parent="." instance=ExtResource("2_snhev")]
+layout_mode = 2
+type = 1
+
+[node name="ActionButton3" parent="." instance=ExtResource("2_snhev")]
+layout_mode = 2
+type = 2
+
+[node name="ActionButton4" parent="." instance=ExtResource("2_snhev")]
+layout_mode = 2
+type = 3

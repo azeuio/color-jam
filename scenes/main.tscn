@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://yfdnh57s1he4"]
+
+[ext_resource type="PackedScene" uid="uid://vjs5m7qx7dou" path="res://scenes/main_ui.tscn" id="1_o5qli"]
+[ext_resource type="Texture2D" uid="uid://6e7nw617yecq" path="res://icon.svg" id="2_0wfyh"]
+
+[node name="Main" type="Node2D"]
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Main" parent="UI" instance=ExtResource("1_o5qli")]
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="World"]
+position = Vector2(287, 218)
+texture = ExtResource("2_0wfyh")
